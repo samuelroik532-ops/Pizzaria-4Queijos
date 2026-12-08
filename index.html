@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZZARIA</title>
+    <img src="img/formas.cdr.png" alt="" width="1550px">
+
+</head>
+
+</html>
+
+<body>
+    
+    <script>
+
+        function iniciarAtendimento() {
+
+            alert("Bem-vindo à Pizzaria 4Queijos!");
+
+
+            let nomeclientepedido = prompt("Digite seu nome:");
+
+
+            let tamanhopizza = " ";
+            let precotamanhopizza = 0;
+
+
+            let opcaotamanho = prompt(
+                "Escolha o tamanho da pizza:\n" +
+                "1- Pequena - R$ 30,00\n" +
+                "2- Média - R$ 45,00\n" +
+                "3- Grande - R$ 60,00\n" +
+                "4- Família - R$ 80,00"
+            );
+
+            switch (opcaotamanho) {
+
+                case "1":
+                    tamanhopizza = "Pequena";
+                    precotamanhopizza = 30;
+                    break;
+
+                case "2":
+                    tamanhopizza = "Média";
+                    precotamanhopizza = 45;
+                    break;
+
+                case "3":
+                    tamanhopizza = "Grande";
+                    precotamanhopizza = 60;
+                    break;
+
+                case "4":
+                    tamanhopizza = "Família";
+                    precotamanhopizza = 80;
+                    break;
+
+                default:
+                    alert("Tamanho inválido!");
+                    return;
+            }
+
+
+            let saborpizza = "";
+            let precosabor = 0;
+
+            let opcaosabor = prompt(
+                "Escolha o sabor:\n" +
+                "1- Muçarela\n" +
+                "2- Calabresa\n" +
+                "3- Frango com catupiry (+ R$ 5,00)\n" +
+                "4- Portuguesa (+ R$ 8,00)"
+            );
+
+            switch (opcaosabor) {
+
+                case "1":
+                    saborpizza = "Muçarela";
+                    precosabor = 0;
+                    break;
+
+                case "2":
+                    saborpizza = "Calabresa";
+                    precosabor = 0;
+                    break;
+
+                case "3":
+                    saborpizza = "Frango com catupiry";
+                    precosabor = 5;
+                    break;
+
+                case "4":
+                    saborpizza = "Portuguesa";
+                    precosabor = 8;
+                    break;
+
+                default:
+                    alert("Sabor inválido!");
+                    return;
+            }
+
+
+        
+            let bordarecheada = confirm(
+                "Deseja borda recheada por R$ 10,00?"
+            );
+
+            let refrigerante = confirm(
+                "Deseja refrigerante por R$ 8,00?"
+            );
+
+            let precoborda = 0;
+            let precorefrigerante = 0;
+
+            if (bordarecheada == true) {
+                precoborda = 10;
+            }
+
+            if (refrigerante == true) {
+                precorefrigerante = 8;
+            }
+
+            let subtotalpizzaria4queijos =
+                precotamanhopizza +
+                precosabor +
+                precoborda +
+                precorefrigerante;
+
+
+
+            let recebimento = "";
+            let endereco = "";
+            let taxaentrega = 0;
+        
+
+            let opcaorecebimento = prompt(
+                "Escolha a forma de recebimento:\n" +
+                "1- Retirada no estabelecimento\n" +
+                "2- Entrega em domicílio (+ R$ 7,00)"
+            );
+
+            if (opcaorecebimento == "1") {
+
+                recebimento = "Retirada";
+
+            } else if (opcaorecebimento == "2") {
+
+                recebimento = "Entrega";
+                taxaentrega = 7;
+
+                endereco = prompt("Digite seu endereço :");
+
+            } else {
+
+                alert("Opção de recebimento inválida!");
+                return;
+            }
+
+            subtotalpizzaria4queijos =
+                subtotalpizzaria4queijos + taxaentrega;
+
+
+            let pagamento = "";
+            let descontopedido4Queijo = 0;
+            let totalpedido = subtotalpizzaria4queijos;
+
+            let opcaopagamento = prompt(
+                "Escolha a forma de pagamento:\n" +
+                "1- PIX (10% de desconto)\n" +
+                "2- Dinheiro (5% de desconto)\n" +
+                "3- Cartão de débito (sem alteração)\n" +
+                "4- Cartão de crédito (3% de acréscimo)"
+            );
+
+            switch (opcaopagamento) {
+
+                case "1":
+                    pagamento = "PIX";
+                    descontopedido4Queijo = subtotalpizzaria4queijos * 0.10;
+                    totalpedido = subtotalpizzaria4queijos - descontopedido4Queijo;
+                    break;
+
+                case "2":
+                    pagamento = "Dinheiro";
+                    descontopedido4Queijo = subtotalpizzaria4queijos * 0.05;
+                    totalpedido = subtotalpizzaria4queijos - descontopedido4Queijo;
+                    break;
+
+                case "3":
+                    pagamento = "Cartão de débito";
+                    break;
+
+                case "4":
+                    pagamento = "Cartão de crédito";
+                    descontopedido4Queijo = subtotalpizzaria4queijos * 0.03;
+                    totalpedido = subtotalpizzaria4queijos + descontopedido4Queijo;
+                    break;
+
+                default:
+                    alert("Forma de pagamento inválida!");
+                    return;
+            }
+
+
+            let resumo =
+                "RESUMO DO PEDIDO\n\n" +
+                "Cliente: " + nomeclientepedido + "\n" +
+                "Tamanho: " + tamanhopizza + "\n" +
+                "Sabor: " + saborpizza + "\n" +
+                "Borda recheada: " + (bordarecheada ? "Sim" : "Não") + "\n" +
+                "Refrigerante: " + (refrigerante ? "Sim" : "Não") + "\n" +
+                "Recebimento: " + recebimento + "\n";
+
+            if (recebimento == "Entrega") {
+                resumo += "Endereço: " + endereco + "\n";
+            }
+
+            resumo +=
+                "Pagamento: " + pagamento + "\n" +
+                "Subtotal: R$ " + subtotalpizzaria4queijos.toFixed(2) + "\n" +
+                "Desconto/Acréscimo: R$ " + descontopedido4Queijo.toFixed(2) + "\n" +
+                "Total: R$ " + totalpedido.toFixed(2) + "\n\n" +
+                "Deseja confirmar o pedido?";
+
+            let confirmarpedido = confirm(resumo);
+
+            if (confirmarpedido == true) {
+
+                alert("Seu pedido foi realizado com sucesso! Obrigado pela preferência, " + nomeclientepedido + "!");
+
+            } 
+            
+            else {
+
+                alert("Pedido cancelado!");
+
+            }
+
+        }
+
+        window.onload = function () {
+            iniciarAtendimento();
+        };
+
+    </script>
+
+</body>
+
+</html>
